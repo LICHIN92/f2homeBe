@@ -6,6 +6,13 @@ import UserRoueter from './Router/UserRouter.js'
 import cors from 'cors'
 import adminRouter from './Router/adminRouter.js';
 import bookRouter from './Router/bookRouter.js';
+
+import dns from 'dns'
+dns.setServers([
+    '1.1.1.1',
+    '8.8.8.8'
+])
+
 const port=process.env.port
 Db()
 const app = express()

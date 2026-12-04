@@ -229,7 +229,7 @@ const deleteUser = async (req, res) => {
         return res.status(500).json(`Internal server error`)
 
     }
-} 
+}
 
 const deleteProduct = async (req, res) => {
     console.log('delete product');
@@ -239,7 +239,7 @@ const deleteProduct = async (req, res) => {
     try {
         const find = await SUBITEM.findById(req.params.id);
         console.log(find);
-        if(!find){
+        if (!find) {
             return res.status(401).json('product is not found')
         }
         const pic = find.Pic;
@@ -258,17 +258,56 @@ const deleteProduct = async (req, res) => {
             resource_type: "image"
         });
         console.log("Deletion result for", publicId, ":", result);
-        const DeleteProduct=await SUBITEM.findByIdAndDelete(req.params.id)
+        const DeleteProduct = await SUBITEM.findByIdAndDelete(req.params.id)
         console.log(DeleteProduct);
         return res.status(200).json('succesfully deleted')
-        
+
     } catch (error) {
         console.log(error);
         return res.status(500).json('internal server error')
 
     }
 }
+
+const deleteItem = async (req, res) => {
+    console.log('delete product');
+
+    console.log(req.params);
+
+    try {
+        const find = await ITEM.findById(req.params.id);
+        console.log(find);
+        if (!find) {
+            return res.status(401).json('product is not found')
+        }
+        const pic = find.pic;
+        console.log(pic);
+        const parts = pic.split('/upload/');
+        console.log('parts', parts);
+        console.log('parts1', parts[1]);
+        const picUrl = parts[1]
+        console.log(parts[1].replace(/^v\d+\//, ''));
+        const s = parts[1].replace(/^v\d+\//, '')
+        const publicId = decodeURIComponent(s.substring(0, s.lastIndexOf('.')));
+        console.log('Extracted publicId:', publicId);
+
+        const result = await cloudinaryInstance.uploader.destroy(publicId, {
+            invalidate: true,
+            resource_type: "image"
+        });
+        console.log("Deletion result for", publicId, ":", result);
+        const DeleteProduct = await ITEM.findByIdAndDelete(req.params.id)
+        console.log(DeleteProduct);
+        return res.status(200).json('succesfully deleted')
+
+    } catch (error) {
+        console.log(error);
+        return res.status(500).json('internal server error')
+
+    }
+}
+
 export {
     additem, addProduct, searchItem, EditItem, searchProduct, EditProduct,
-    user, findUser, deleteUser, deleteProduct
+    user, findUser, deleteUser, deleteProduct,deleteItem
 } 

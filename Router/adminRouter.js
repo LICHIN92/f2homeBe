@@ -1,5 +1,5 @@
 import express from "express";
-import { additem, addProduct, deleteProduct, deleteUser, EditItem, EditProduct, findUser, searchItem, searchProduct, user} from "../Controller/adminController.js";
+import { additem, addProduct, deleteItem, deleteProduct, deleteUser, EditItem, EditProduct, findUser, searchItem, searchProduct, user} from "../Controller/adminController.js";
 import upload from "../middleware/upload.js";
 import { adminAuth } from "../middleware/adminAuth.js";
 
@@ -15,4 +15,6 @@ adminRouter.get('/user',adminAuth,user)
 adminRouter.get('/findUser',adminAuth,findUser )
 adminRouter.delete('/deleteUser',adminAuth,deleteUser)
 adminRouter.delete('/deleteProduct/:id',adminAuth,deleteProduct)
+adminRouter.delete('/deleteItem/:id',adminAuth,deleteItem)
+
 export default adminRouter   
